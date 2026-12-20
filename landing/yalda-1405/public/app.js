@@ -105,7 +105,7 @@
     hero.addEventListener('load', resolve, {once:true});
     hero.addEventListener('error', resolve, {once:true});
   });
-  const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  const fontsReady = document.fonts ? (typeof document.fonts.load === 'function' ? document.fonts.load('700 64px Abar','یلدا') : document.fonts.ready).catch(() => {}) : Promise.resolve();
   // Only critical above-the-fold assets gate the opening. Never gate on MP3 or below-the-fold gallery.
   Promise.all([imageReady, fontsReady]).then(removeLoader);
   setTimeout(removeLoader, 4500);
@@ -170,13 +170,16 @@
     document.body.style.overflow = 'hidden';
     $('#close-dialog').focus();
   };
+  const copyTimers = new WeakMap();
   $$('.prompt-card').forEach(card => {
     $('.copy-prompt',card).addEventListener('click', async event => {
       if (await copyText(getPrompt(card))) {
         track('yalda_prompt_copy', {prompt_id: card.dataset.promptId});
         const button = event.currentTarget || $('.copy-prompt', card);
-        const original = button.innerHTML; button.textContent = 'کپی شد ✓';
-        setTimeout(() => { button.innerHTML = original; }, 1600);
+        const label = $('.copy-label', button);
+        clearTimeout(copyTimers.get(button));
+        label.textContent = 'کپی شد';
+        copyTimers.set(button, setTimeout(() => { label.textContent = 'کپی پرامپت'; }, 1600));
       } else openPrompt(card);
     });
     $('.view-prompt',card).addEventListener('click',() => openPrompt(card));

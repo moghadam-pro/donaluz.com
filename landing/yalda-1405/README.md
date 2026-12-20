@@ -2,6 +2,8 @@
 
 Production URL: https://donaluz.com/landing/yalda-1405/
 
+**Current release:** 1.1.0 — Hafez fortune and story export. See [changelog](CHANGELOG.md) and [project decision log](docs/conversation-log.md).
+
 A self-contained RTL static landing page. All project data, images, music, scripts and documentation live in this directory.
 
 | Directory | Purpose |
@@ -16,7 +18,7 @@ A self-contained RTL static landing page. All project data, images, music, scrip
 
 ## Deploy from GitHub
 
-The Abar webfont pair supplied by the campaign owner and confirmed for public redistribution is bundled in the campaign. Deployment verifies both files automatically; no separate font upload is required. For any other privately licensed version, use the optional `--font-dir /private/path` override without committing those files.
+The Abar webfont pair and the converted Dabir Jadoo WOFF supplied by the campaign owner and confirmed for public redistribution are bundled in the campaign. Deployment verifies both files automatically; no separate font upload is required. For any other privately licensed version, use the optional `--font-dir /private/path` override without committing those files.
 
 Download the script and run it on the existing host:
 
@@ -45,4 +47,4 @@ Output: `dist/yalda-1405.zip` containing `landing/yalda-1405/` with static files
 
 For local preview, first build, then run `python3 -m http.server 8080 --directory public` and open http://localhost:8080/.
 
-[Full Persian campaign documentation](docs/yalda.md) · [Editable prompt collection](prompts/prompts.json)
+[Full Persian campaign documentation](docs/yalda.md) · [Hafez feature and data provenance](docs/fal-hafez.md) · [Editable prompt collection](prompts/prompts.json)

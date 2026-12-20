@@ -37,3 +37,49 @@ dialog{color:var(--cream);background:#2e1522;border:1px solid var(--border);bord
 /* Art direction: the woven garden is a full portrait; avoid cropping the carpet and face. */
 .story-frame{width:min(100%,550px);justify-self:center}.story-frame img{aspect-ratio:4/5;object-position:center}
 @media(max-width:700px){.story-frame{width:100%;max-width:480px}}
+
+/* Chapter: Hafez. The web card and its downloadable image share the same artwork. */
+@font-face{font-family:DabirJadoo;src:url('assets/fonts/Dabir-Jadoo.woff') format('woff');font-display:swap;font-weight:400;font-style:normal}
+.copy-icon{flex:none;width:1.15em;height:1.15em;display:block}
+.fal-section{position:relative;isolation:isolate;background:radial-gradient(ellipse at 28% 35%,#641b3538,transparent 66%),linear-gradient(160deg,#25101c,#180c14);overflow:hidden}
+.fal-section:before{content:"";position:absolute;inset:0 6% auto;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.fal-layout{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,7vw,110px);align-items:center}
+.fal-copy{max-width:500px}.fal-copy p{max-width:470px;color:var(--muted);font-size:16px;line-height:2.1;margin:20px 0 28px}
+.fal-copy .fal-status{min-height:1.5em;margin:14px 0 0;color:var(--gold);font-size:13px}
+.fal-copy .fal-source{font-size:11px;color:#c2a7a9;line-height:1.75;margin:12px 0 0}
+.fal-source a,.fal-full a{color:var(--gold);text-underline-offset:4px;text-decoration:underline}
+.fal-draw{min-width:210px}.fal-draw #fal-draw-label{font-size:15px;line-height:1.5}
+.fal-result{width:min(100%,440px);min-width:0;justify-self:center}
+.fal-paper{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:9/16;width:100%;overflow:hidden;border-radius:8px;box-shadow:0 22px 80px #08040790;background:#d5b780;color:#4b2416;--poem-size:3cqw}
+.fal-parchment{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.fal-paper-content{position:absolute;inset:15.2% 10.6% 12.8%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;align-items:stretch;gap:1.4cqw}
+.fal-paper-header .fal-paper-brand{font:700 clamp(8px,2.3cqw,14px)/1.3 var(--body);letter-spacing:.27em;color:#803a24}
+.fal-paper-header h3{font:400 clamp(24px,8.25cqw,46px)/1.7 DabirJadoo,'DonDisplay',serif;margin:2.4cqw 0 .4cqw;color:#5d2119}
+.fal-paper-header p{font-size:clamp(9px,2.7cqw,15px);line-height:1.2;color:#6b3c22;margin:0}
+.fal-invitation{display:flex;flex-direction:column;align-items:center;gap:2cqw;justify-content:center;flex:1}
+.fal-invitation span{color:#974b2a;font-size:9cqw;line-height:1}
+.fal-invitation strong{font:400 clamp(34px,11cqw,57px)/2.4 DabirJadoo,'DonDisplay',serif;color:#5d2119}
+.fal-invitation p{font-size:3.6cqw;color:#75492e;margin:0}
+.fal-poem{display:flex;flex-direction:column;justify-content:center;gap:1.55cqw;min-height:0;flex:1;font:400 var(--poem-size) / 2.8 DabirJadoo,'DonDisplay',serif;color:#45251a}
+.fal-couplet{display:flex;flex-direction:column;align-items:center;gap:0;line-height:2.8;margin:0}
+.fal-couplet span{display:block;white-space:nowrap;text-align:center}
+.fal-paper-footer{font-size:clamp(9px,2.5cqw,14px);color:#763d25;line-height:1.2}
+.fal-paper.is-revealed .fal-poem{animation:fal-ink .55s ease-out both}
+@keyframes fal-ink{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.fal-actions .button{flex:1;min-width:max-content;font-size:13px;padding:12px 16px}
+.fal-full{border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:15px;color:var(--cream);background:#290f1c}
+.fal-full summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.fal-full-poem{display:grid;gap:14px;padding:20px 0;font:400 20px/3.4 DabirJadoo,'DonDisplay',serif}
+.fal-full-poem .fal-couplet span{white-space:normal;overflow-wrap:anywhere}
+.fal-full a{font-size:12px}
+.fal-section [hidden]{display:none!important}
+.fal-image-dialog{max-width:min(470px,calc(100vw - 28px));max-height:94dvh;overflow:auto}
+.fal-image-dialog .dialog-head h2{font-size:22px}
+.fal-image-dialog p{color:var(--muted);font-size:12px;line-height:1.7}
+.fal-image-dialog img{max-height:70vh;object-fit:contain;width:100%;height:auto;user-select:auto;-webkit-touch-callout:default}
+@media(max-width:700px){.fal-layout{grid-template-columns:1fr;gap:28px}.fal-copy{text-align:center;margin:auto}.fal-copy p{margin:16px auto 22px}.fal-copy .fal-status{margin:8px auto 0}.fal-copy .fal-source{margin:8px auto 0}.fal-result{width:min(100%,420px)}.fal-actions .button{min-width:0}.fal-full-poem{font-size:19px}}
+.button .copy-label{font-size:inherit;line-height:inherit}
+.fal-paper{scroll-margin-top:24px}
+
+.fal-rendered{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2}.fal-paper.is-image-ready .fal-paper-content{visibility:hidden}.fal-full-poem .fal-couplet{line-height:3.4}

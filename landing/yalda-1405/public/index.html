@@ -8,6 +8,7 @@
   <meta name="description" content="شب یلدا را به سبک خودت روایت کن؛ هفت ایده و پرامپت عکاسی یلدایی با هوش مصنوعی، موسیقی و لحظه‌هایی برای اشتراک‌گذاری، از دونالوز.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="DONALUZ">
+  <meta name="application-version" content="1.1.0">
   <link rel="canonical" href="https://donaluz.com/landing/yalda-1405/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
@@ -29,11 +30,12 @@
   <link rel="preload" href="assets/fonts/Abar-VF.woff2?v=free1" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/garden.webp" as="image" media="(max-width: 700px)">
   <link rel="preload" href="assets/images/hero-pomegranate-wide.webp" as="image" media="(min-width: 701px)">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1.1.0">
   <style>@font-face{font-family:Abar;src:url('assets/fonts/Abar-VF.woff2?v=free1') format('woff2'),url('assets/fonts/Abar-VF.woff?v=free1') format('woff');font-weight:100 950;font-style:normal;font-display:swap}:root{--body:Abar,DonBody,Tahoma,sans-serif;--display:Abar,DonDisplay,Tahoma,sans-serif}</style>
   <script>document.documentElement.classList.add('js');setTimeout(function(){var el=document.getElementById('loader');if(el)el.classList.add('done')},5000);</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"یلدا، به روایت تو | دونالوز","description":"ویژه شب یلدا؛ موسیقی و ایده‌های پرتره یلدایی با هوش مصنوعی.","url":"https://donaluz.com/landing/yalda-1405/","inLanguage":"fa","isPartOf":{"@type":"WebSite","name":"DONALUZ","url":"https://donaluz.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://donaluz.com/landing/yalda-1405/assets/images/social-cover-pomegranate.jpg","width":1200,"height":630}}</script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=1.1.0" defer></script>
+  <script src="fal.js?v=1.1.0" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
@@ -47,7 +49,7 @@
   <header class="topbar">
     <a class="wordmark" href="https://donaluz.com/" aria-label="صفحه اصلی دونالوز"><span class="brand-flower" aria-hidden="true">✳</span><span>DONALUZ</span></a>
     <nav aria-label="بخش‌های صفحه">
-      <a href="#prompts">پرامپت‌ها</a><a href="#music">موسیقی</a>
+      <a href="#prompts">پرامپت‌ها</a><a href="#fal">فال حافظ</a><a href="#music">موسیقی</a>
     </nav>
     <button class="sound-toggle" type="button" data-sound aria-label="پخش موسیقی" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>پخش موسیقی</span></button>
   </header>
@@ -64,7 +66,7 @@
         <h1 id="hero-title">یلدا،<br><span>به روایت تو</span></h1>
         <p>از تاریکیِ شب تا روشناییِ خیال.<br>امشب، قصه‌ات را خودت بساز.</p>
         <a class="button primary" href="#story" id="enter">شروع قصه <span aria-hidden="true">↓</span></a>
-        <div class="mobile-shortcuts"><a href="#prompts">پرامپت‌ها</a><span aria-hidden="true">·</span><a href="#music">موسیقی</a></div>
+        <div class="mobile-shortcuts"><a href="#prompts">پرامپت‌ها</a><span aria-hidden="true">·</span><a href="#fal">فال حافظ</a><span aria-hidden="true">·</span><a href="#music">موسیقی</a></div>
       </div>
       <a class="scroll-cue" href="#story" aria-label="ادامه داستان"><span></span> ادامه بده</a>
       <span class="hero-side-note">دونالوز · یلدای ایرانی</span>
@@ -97,7 +99,7 @@
       <div class="card-image"><img src="assets/images/classic.webp" alt="نمونه پرتره یلدایی؛ یلدای اصیل" width="760" height="1350" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>یلدای اصیل</h3><p>گرمای خانه ایرانی؛ انار، ترمه و نور فانوس.</p>
       <div class="prompt-preview" dir="auto">Create two separate ultra-photorealistic cinematic fine-art fashion portraits celebrating the Persian Yalda Night, using the uploaded photograph of the woman as the primary facial identity reference a</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create two separate ultra-photorealistic cinematic fine-art fashion portraits celebrating the Persian Yalda Night, using the uploaded photograph of the woman as the primary facial identity reference and the Yalda artwork, if provided, as an artistic and environmental reference.
 
 IDENTITY PRESERVATION — HIGHEST PRIORITY:
@@ -126,7 +128,7 @@ Different identity, altered facial structure, face morphing, generic model face,
       <div class="card-image"><img src="assets/images/garden.webp" alt="نمونه پرتره یلدایی؛ شکوه انار" width="760" height="1350" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>شکوه انار</h3><p>افسانه‌ای سلطنتی در باغی از گل‌های سرخ.</p>
       <div class="prompt-preview" dir="auto">Create an extraordinary cinematic fashion portrait inspired by the ancient Persian celebration of Yalda Night, using the attached personal photographs exclusively as facial identity and physical appea</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create an extraordinary cinematic fashion portrait inspired by the ancient Persian celebration of Yalda Night, using the attached personal photographs exclusively as facial identity and physical appearance references.
 
 The artistic vision is a luxurious fusion of Persian cultural heritage, contemporary haute couture, mythological beauty, and cinematic magical realism.
@@ -361,7 +363,7 @@ A breathtaking, deeply immersive Persian Yalda masterpiece where ancient Iranian
       <div class="card-image"><img src="assets/images/couture.webp" alt="نمونه پرتره یلدایی؛ آتش و ابریشم" width="760" height="1350" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>آتش و ابریشم</h3><p>شکوه هنر ایرانی در طراحی لباس معاصر.</p>
       <div class="prompt-preview" dir="auto">Create an extraordinary, ultra-photorealistic cinematic fashion portrait celebrating the Persian winter solstice festival of Yalda Night.</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create an extraordinary, ultra-photorealistic cinematic fashion portrait celebrating the Persian winter solstice festival of Yalda Night.
 
 ARTISTIC CONCEPT:
@@ -673,7 +675,7 @@ A world illuminated by golden firelight, surrounded by crimson flowers, ruby pom
       <div class="card-image"><img src="assets/images/woven-chamber.webp" alt="نمونه پرتره یلدایی؛ راز زمرد" width="760" height="950" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>راز زمرد</h3><p>در میان فرش‌های آویخته، نور و سایه.</p>
       <div class="prompt-preview" dir="auto">Create a breathtaking cinematic fine-art fashion portrait titled &quot;THE EMERALD MYSTERY,&quot; inspired by Persian Yalda Night, ancient textile artistry, contemporary luxury couture, and intimate magical rea</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create a breathtaking cinematic fine-art fashion portrait titled &quot;THE EMERALD MYSTERY,&quot; inspired by Persian Yalda Night, ancient textile artistry, contemporary luxury couture, and intimate magical realism.
 
 FACIAL IDENTITY — ABSOLUTE PRIORITY:
@@ -763,7 +765,7 @@ No text, watermark, logo, borders, generic model face, distorted anatomy, artifi
       <div class="card-image"><img src="assets/images/runway.webp" alt="نمونه پرتره یلدایی؛ ران‌وی سرخ" width="760" height="950" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>ران‌وی سرخ</h3><p>یلدا، در قلب یک نمایش مد باشکوه.</p>
       <div class="prompt-preview" dir="auto">Create an iconic contemporary luxury fashion campaign titled &quot;THE CRIMSON RUNWAY — PERSIAN YALDA COUTURE.&quot;</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create an iconic contemporary luxury fashion campaign titled &quot;THE CRIMSON RUNWAY — PERSIAN YALDA COUTURE.&quot;
 
 Fuse ancient Iranian carpet artistry with experimental modern tailoring, bold haute couture, sophisticated fashion photography, and theatrical cinematic production design.
@@ -874,7 +876,7 @@ No text, branding, audience, visible photographers, watermark, generic faces, di
       <div class="card-image"><img src="assets/images/woven-garden.webp" alt="نمونه پرتره یلدایی؛ باغ بافته‌شده" width="760" height="950" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>باغ بافته‌شده</h3><p>گل‌ها از نقش فرش جان می‌گیرند.</p>
       <div class="prompt-preview" dir="auto">Create an extraordinary photographic fine-art portrait titled &quot;THE LIVING CARPET — THE WOVEN GARDEN OF YALDA.&quot;</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create an extraordinary photographic fine-art portrait titled &quot;THE LIVING CARPET — THE WOVEN GARDEN OF YALDA.&quot;
 
 Imagine that an ancient Persian carpet has magically transformed into a living botanical garden, surrounding a real person dressed in bespoke contemporary Persian couture.
@@ -981,7 +983,7 @@ No text, logos, watermark, borders, generic model faces, altered identity, exces
       <div class="card-image"><img src="assets/images/birth-of-light.webp" alt="نمونه پرتره یلدایی؛ زایش نور" width="760" height="950" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>زایش نور</h3><p>پس از بلندترین شب، طلوعی در آینه آب.</p>
       <div class="prompt-preview" dir="auto">Create a transcendent cinematic fine-art fashion masterpiece titled &quot;BEYOND THE LONGEST NIGHT — THE BIRTH OF LIGHT.&quot;</div>
-      <div class="card-actions"><button type="button" class="button primary copy-prompt">کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt">متن کامل</button></div>
+      <div class="card-actions"><button type="button" class="button primary copy-prompt"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button><button type="button" class="view-prompt">متن کامل</button></div>
       <template class="prompt-data">Create a transcendent cinematic fine-art fashion masterpiece titled &quot;BEYOND THE LONGEST NIGHT — THE BIRTH OF LIGHT.&quot;
 
 The artistic concept is an extraordinary fusion of Persian Yalda Night, surreal textile architecture, contemporary haute couture, infinite landscapes, and poetic magical realism.
@@ -1105,6 +1107,44 @@ No text, typography, watermark, logos, borders, altered face, generic model iden
       </div>
       <p class="gallery-note">این تصاویر نمونه‌های الهام‌بخش هستند؛ نتیجه با عکس شما و ابزار هوش مصنوعی متفاوت خواهد بود.</p>
     </section>
+    <section class="fal-section section-pad" id="fal" aria-labelledby="fal-title" data-poems="assets/data/hafez.json?v=1.1.0">
+      <div class="fal-layout">
+        <div class="fal-copy reveal">
+          <span class="ornament" aria-hidden="true">✦</span>
+          <h2 id="fal-title">امشب،<br><em>فالِ حافظ</em> بگیر.</h2>
+          <p>یلدا بی‌غزل حافظ چیزی کم دارد. نیت کن و بگذار یک غزل از دیوان خواجه شیراز، همراه بلندترین شب سالت شود.</p>
+          <button type="button" class="button primary fal-draw" id="fal-draw"><span id="fal-draw-label">فال من را بگیر</span><span aria-hidden="true">✦</span></button>
+          <p class="fal-status" id="fal-status" role="status" aria-live="polite"></p>
+          <p class="fal-source">۴۹۵ غزل حافظ، به روایت <a href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">گنجور</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://github.com/sajad2025/ganjoor" target="_blank" rel="noopener noreferrer">آرشیو متن</a></p>
+        </div>
+        <div class="fal-result reveal">
+          <div class="fal-paper" id="fal-paper" aria-label="برگه فال حافظ">
+            <img id="fal-parchment" class="fal-parchment" src="assets/images/fal-parchment.webp" alt="" loading="lazy" decoding="async" width="1080" height="1920">
+            <img id="fal-rendered" class="fal-rendered" alt="فال حافظ" width="1080" height="1920" hidden>
+            <div class="fal-paper-content">
+              <div class="fal-paper-header">
+                <div class="fal-paper-brand" dir="ltr">DONALUZ</div>
+                <h3>فال حافظ</h3>
+                <p id="fal-paper-caption">شب یلدا</p>
+              </div>
+              <div id="fal-invitation" class="fal-invitation"><span aria-hidden="true">✧</span><strong>نیت کن...</strong><p>تفأل به دیوان حافظ</p></div>
+              <div id="fal-poem" class="fal-poem" lang="fa" dir="rtl" hidden></div>
+              <div class="fal-paper-footer" id="fal-paper-footer">یلدا، به روایت تو</div>
+            </div>
+          </div>
+          <div class="fal-actions" id="fal-actions" hidden>
+            <a class="button primary" id="fal-download" download="DONALUZ-Fal-Hafez.png">دانلود استوری فال <span aria-hidden="true">↓</span></a>
+            <button class="button secondary" id="fal-preview" type="button">نمایش تصویر <span aria-hidden="true">↗</span></button>
+          </div>
+          <details id="fal-full" class="fal-full" hidden>
+            <summary>متن کامل غزل</summary>
+            <div id="fal-full-poem" class="fal-full-poem" lang="fa" dir="rtl"></div>
+            <a id="fal-poem-source" href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">مشاهده غزل در گنجور ↗</a>
+          </details>
+        </div>
+      </div>
+      <noscript><p>برای انتخاب تصادفی فال، جاوااسکریپت را فعال کنید یا <a href="https://ganjoor.net/hafez/ghazal">دیوان حافظ در گنجور</a> را بخوانید.</p></noscript>
+    </section>
     <section class="music section-pad" id="music" aria-labelledby="music-title">
       <div class="music-visual reveal" aria-hidden="true">
         <div class="record"><div class="record-center"><span>✳</span><span>DONALUZ</span></div></div>
@@ -1131,7 +1171,7 @@ No text, typography, watermark, logos, borders, altered face, generic model iden
         <p>اگر قاب یلدایی‌ات را ساختی، ما را هم در شادی‌ات شریک کن. این قصه با تو زیباتر می‌شود.</p>
         <div class="closing-actions">
           <a class="button primary" id="instagram" href="https://www.instagram.com/donaluz_hs/" target="_blank" rel="noopener noreferrer">دونالوز در اینستاگرام <span aria-hidden="true">↗</span></a>
-          <button type="button" class="button secondary" id="share">ارسال برای دوستام <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button secondary" id="share">ارسال برای دوستانم <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </section>
@@ -1143,8 +1183,13 @@ No text, typography, watermark, logos, borders, altered face, generic model iden
     <div class="dialog-head"><h2 id="dialog-title">پرامپت</h2><button id="close-dialog" class="close" type="button" aria-label="بستن">×</button></div>
     <p class="dialog-description" id="dialog-description"></p>
     <pre id="full-prompt" tabindex="0" dir="auto"></pre>
-    <button class="button primary dialog-copy" id="dialog-copy" type="button">کپی پرامپت <span aria-hidden="true">▢</span></button>
+    <button class="button primary dialog-copy" id="dialog-copy" type="button"><span class="copy-label">کپی پرامپت</span><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="copy-icon"><title>copy</title><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z"/><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z"/></svg></button>
     <p id="dialog-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog id="fal-image-dialog" class="fal-image-dialog" aria-labelledby="fal-image-title">
+    <div class="dialog-head"><h2 id="fal-image-title">استوری فال حافظ</h2><button type="button" id="fal-close-preview" class="close" aria-label="بستن">×</button></div>
+    <p>برای ذخیره در گوشی، تصویر را نگه دارید و گزینه ذخیره تصویر را انتخاب کنید.</p>
+    <img id="fal-preview-image" alt="تصویر طراحی‌شده فال حافظ" width="1080" height="1920">
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><style>.loader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style><p class="noscript-note">برای کپی پرامپت و کنترل موسیقی، جاوااسکریپت را فعال کنید. دانلود موسیقی بدون جاوااسکریپت هم قابل استفاده است.</p></noscript>

@@ -8,6 +8,7 @@
   <meta name="description" content="شب یلدا را به سبک خودت روایت کن؛ هفت ایده و پرامپت عکاسی یلدایی با هوش مصنوعی، موسیقی و لحظه‌هایی برای اشتراک‌گذاری، از دونالوز.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="DONALUZ">
+  <meta name="application-version" content="<!-- VERSION -->">
   <link rel="canonical" href="https://donaluz.com/landing/yalda-1405/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
@@ -29,11 +30,12 @@
   <!-- CAMPAIGN_FONT_PRELOAD -->
   <link rel="preload" href="assets/images/garden.webp" as="image" media="(max-width: 700px)">
   <link rel="preload" href="assets/images/hero-pomegranate-wide.webp" as="image" media="(min-width: 701px)">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=<!-- VERSION -->">
   <!-- CAMPAIGN_FONT_STYLE -->
   <script>document.documentElement.classList.add('js');setTimeout(function(){var el=document.getElementById('loader');if(el)el.classList.add('done')},5000);</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"یلدا، به روایت تو | دونالوز","description":"ویژه شب یلدا؛ موسیقی و ایده‌های پرتره یلدایی با هوش مصنوعی.","url":"https://donaluz.com/landing/yalda-1405/","inLanguage":"fa","isPartOf":{"@type":"WebSite","name":"DONALUZ","url":"https://donaluz.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://donaluz.com/landing/yalda-1405/assets/images/social-cover-pomegranate.jpg","width":1200,"height":630}}</script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=<!-- VERSION -->" defer></script>
+  <script src="fal.js?v=<!-- VERSION -->" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
@@ -47,7 +49,7 @@
   <header class="topbar">
     <a class="wordmark" href="https://donaluz.com/" aria-label="صفحه اصلی دونالوز"><span class="brand-flower" aria-hidden="true">✳</span><span>DONALUZ</span></a>
     <nav aria-label="بخش‌های صفحه">
-      <a href="#prompts">پرامپت‌ها</a><a href="#music">موسیقی</a>
+      <a href="#prompts">پرامپت‌ها</a><a href="#fal">فال حافظ</a><a href="#music">موسیقی</a>
     </nav>
     <button class="sound-toggle" type="button" data-sound aria-label="پخش موسیقی" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>پخش موسیقی</span></button>
   </header>
@@ -64,7 +66,7 @@
         <h1 id="hero-title">یلدا،<br><span>به روایت تو</span></h1>
         <p>از تاریکیِ شب تا روشناییِ خیال.<br>امشب، قصه‌ات را خودت بساز.</p>
         <a class="button primary" href="#story" id="enter">شروع قصه <span aria-hidden="true">↓</span></a>
-        <div class="mobile-shortcuts"><a href="#prompts">پرامپت‌ها</a><span aria-hidden="true">·</span><a href="#music">موسیقی</a></div>
+        <div class="mobile-shortcuts"><a href="#prompts">پرامپت‌ها</a><span aria-hidden="true">·</span><a href="#fal">فال حافظ</a><span aria-hidden="true">·</span><a href="#music">موسیقی</a></div>
       </div>
       <a class="scroll-cue" href="#story" aria-label="ادامه داستان"><span></span> ادامه بده</a>
       <span class="hero-side-note">دونالوز · یلدای ایرانی</span>
@@ -97,6 +99,44 @@
       </div>
       <p class="gallery-note">این تصاویر نمونه‌های الهام‌بخش هستند؛ نتیجه با عکس شما و ابزار هوش مصنوعی متفاوت خواهد بود.</p>
     </section>
+    <section class="fal-section section-pad" id="fal" aria-labelledby="fal-title" data-poems="assets/data/hafez.json?v=<!-- VERSION -->">
+      <div class="fal-layout">
+        <div class="fal-copy reveal">
+          <span class="ornament" aria-hidden="true">✦</span>
+          <h2 id="fal-title">امشب،<br><em>فالِ حافظ</em> بگیر.</h2>
+          <p>یلدا بی‌غزل حافظ چیزی کم دارد. نیت کن و بگذار یک غزل از دیوان خواجه شیراز، همراه بلندترین شب سالت شود.</p>
+          <button type="button" class="button primary fal-draw" id="fal-draw"><span id="fal-draw-label">فال من را بگیر</span><span aria-hidden="true">✦</span></button>
+          <p class="fal-status" id="fal-status" role="status" aria-live="polite"></p>
+          <p class="fal-source">۴۹۵ غزل حافظ، به روایت <a href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">گنجور</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://github.com/sajad2025/ganjoor" target="_blank" rel="noopener noreferrer">آرشیو متن</a></p>
+        </div>
+        <div class="fal-result reveal">
+          <div class="fal-paper" id="fal-paper" aria-label="برگه فال حافظ">
+            <img id="fal-parchment" class="fal-parchment" src="assets/images/fal-parchment.webp" alt="" loading="lazy" decoding="async" width="1080" height="1920">
+            <img id="fal-rendered" class="fal-rendered" alt="فال حافظ" width="1080" height="1920" hidden>
+            <div class="fal-paper-content">
+              <div class="fal-paper-header">
+                <div class="fal-paper-brand" dir="ltr">DONALUZ</div>
+                <h3>فال حافظ</h3>
+                <p id="fal-paper-caption">شب یلدا</p>
+              </div>
+              <div id="fal-invitation" class="fal-invitation"><span aria-hidden="true">✧</span><strong>نیت کن...</strong><p>تفأل به دیوان حافظ</p></div>
+              <div id="fal-poem" class="fal-poem" lang="fa" dir="rtl" hidden></div>
+              <div class="fal-paper-footer" id="fal-paper-footer">یلدا، به روایت تو</div>
+            </div>
+          </div>
+          <div class="fal-actions" id="fal-actions" hidden>
+            <a class="button primary" id="fal-download" download="DONALUZ-Fal-Hafez.png">دانلود استوری فال <span aria-hidden="true">↓</span></a>
+            <button class="button secondary" id="fal-preview" type="button">نمایش تصویر <span aria-hidden="true">↗</span></button>
+          </div>
+          <details id="fal-full" class="fal-full" hidden>
+            <summary>متن کامل غزل</summary>
+            <div id="fal-full-poem" class="fal-full-poem" lang="fa" dir="rtl"></div>
+            <a id="fal-poem-source" href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">مشاهده غزل در گنجور ↗</a>
+          </details>
+        </div>
+      </div>
+      <noscript><p>برای انتخاب تصادفی فال، جاوااسکریپت را فعال کنید یا <a href="https://ganjoor.net/hafez/ghazal">دیوان حافظ در گنجور</a> را بخوانید.</p></noscript>
+    </section>
     <section class="music section-pad" id="music" aria-labelledby="music-title">
       <div class="music-visual reveal" aria-hidden="true">
         <div class="record"><div class="record-center"><span>✳</span><span>DONALUZ</span></div></div>
@@ -123,7 +163,7 @@
         <p>اگر قاب یلدایی‌ات را ساختی، ما را هم در شادی‌ات شریک کن. این قصه با تو زیباتر می‌شود.</p>
         <div class="closing-actions">
           <a class="button primary" id="instagram" href="https://www.instagram.com/donaluz_hs/" target="_blank" rel="noopener noreferrer">دونالوز در اینستاگرام <span aria-hidden="true">↗</span></a>
-          <button type="button" class="button secondary" id="share">ارسال برای دوستام <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button secondary" id="share">ارسال برای دوستانم <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </section>
@@ -135,8 +175,13 @@
     <div class="dialog-head"><h2 id="dialog-title">پرامپت</h2><button id="close-dialog" class="close" type="button" aria-label="بستن">×</button></div>
     <p class="dialog-description" id="dialog-description"></p>
     <pre id="full-prompt" tabindex="0" dir="auto"></pre>
-    <button class="button primary dialog-copy" id="dialog-copy" type="button">کپی پرامپت <span aria-hidden="true">▢</span></button>
+    <button class="button primary dialog-copy" id="dialog-copy" type="button"><span class="copy-label">کپی پرامپت</span><!-- COPY_ICON --></button>
     <p id="dialog-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog id="fal-image-dialog" class="fal-image-dialog" aria-labelledby="fal-image-title">
+    <div class="dialog-head"><h2 id="fal-image-title">استوری فال حافظ</h2><button type="button" id="fal-close-preview" class="close" aria-label="بستن">×</button></div>
+    <p>برای ذخیره در گوشی، تصویر را نگه دارید و گزینه ذخیره تصویر را انتخاب کنید.</p>
+    <img id="fal-preview-image" alt="تصویر طراحی‌شده فال حافظ" width="1080" height="1920">
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><style>.loader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style><p class="noscript-note">برای کپی پرامپت و کنترل موسیقی، جاوااسکریپت را فعال کنید. دانلود موسیقی بدون جاوااسکریپت هم قابل استفاده است.</p></noscript>

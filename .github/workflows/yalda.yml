@@ -21,6 +21,8 @@ jobs:
       - run: bash -n landing/yalda-1405/deploy.sh
       - run: node --check landing/yalda-1405/public/app.js
       - run: node landing/yalda-1405/scripts/test_autoplay.js
+      - run: node --check landing/yalda-1405/public/fal.js
+      - run: node landing/yalda-1405/scripts/test_fal.js
       - run: python landing/yalda-1405/scripts/package_yalda.py
       - uses: actions/upload-artifact@v4
         with:

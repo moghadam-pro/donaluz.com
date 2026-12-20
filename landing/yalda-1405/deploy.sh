@@ -134,6 +134,9 @@ else
  SOURCE="$WORK/repo/$PROJECT"
 fi
 say "Source revision: $COMMIT"
+VERSION="$(cat "$SOURCE/VERSION")"
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Invalid campaign version: $VERSION"
+say "Campaign version: $VERSION"
 [[ -f "$SOURCE/scripts/build_yalda.py" && -f "$SOURCE/media/manifest.json" ]] || fail 'Campaign source is incomplete.'
 say 'Generating page with bundled Abar webfonts, reconstructing original music, and validating all assets...'
 if [[ -n "$FONT_DIR" ]]; then
@@ -147,7 +150,7 @@ fi
 python3 "$SOURCE/scripts/build_yalda.py"
 python3 "$SOURCE/scripts/restore_audio.py"
 python3 "$SOURCE/scripts/validate_yalda.py" --release --require-abar
-if command -v node >/dev/null 2>&1; then node --check "$SOURCE/public/app.js"; fi
+if command -v node >/dev/null 2>&1; then node --check "$SOURCE/public/app.js"; node --check "$SOURCE/public/fal.js"; node "$SOURCE/scripts/test_fal.js"; fi
 # Prevent deploying symlinks or source documents to the public directory.
 if [[ -n "$(find "$SOURCE/public" -type l -print -quit)" ]]; then fail 'Unexpected symlink in public files.'; fi
 STAGE="$(mktemp -d "$LANDING/.yalda-1405.stage.XXXXXXXX")"
@@ -179,7 +182,7 @@ if [[ "$SKIP_HTTP" == 1 ]]; then
   COMPLETE=1
   if [[ -n "$OLD" && -d "$OLD" ]]; then rm -rf -- "$OLD"; OLD=''; fi
   say 'FILES READY — public HTTPS and streaming verification explicitly skipped.'
-  printf 'URL: %s\nRevision: %s\n' "$URL" "$COMMIT"
+  printf 'URL: %s\nVersion: %s\nRevision: %s\n' "$URL" "$VERSION" "$COMMIT"
   exit 0
 fi
 say 'Checking public HTTPS, page identity, static resources and MP3 streaming...'
@@ -196,14 +199,22 @@ if ! verify '' page.html ||
    ! grep -Fq 'data-prompt-id="dawn"' "$WORK/page.html" ||
    ! grep -Fq 'data-abar' "$WORK/page.html" ||
    ! grep -Fq 'Abar-VF.woff2?v=free1' "$WORK/page.html" ||
-   ! grep -Fq 'app.js?v=2' "$WORK/page.html" ||
+   ! grep -Fq "app.js?v=$VERSION" "$WORK/page.html" ||
+   ! grep -Fq "fal.js?v=$VERSION" "$WORK/page.html" ||
+   ! grep -Fq 'id="fal"' "$WORK/page.html" ||
    ! grep -Fq 'hero-pomegranate-wide.webp' "$WORK/page.html" ||
    ! grep -Fq 'social-cover-pomegranate.jpg' "$WORK/page.html" ||
    ! verify 'style.css' style.css ||
    ! verify 'app.js' app.js ||
+   ! verify 'fal.js' fal.js ||
+   ! verify 'version.json' version.json ||
+   ! verify 'assets/data/hafez.json' hafez.json ||
    ! verify 'assets/images/social-cover-pomegranate.jpg' social-cover-pomegranate.jpg ||
    ! cmp -s "$WORK/style.css" "$TARGET/style.css" ||
    ! cmp -s "$WORK/app.js" "$TARGET/app.js" ||
+   ! cmp -s "$WORK/fal.js" "$TARGET/fal.js" ||
+   ! cmp -s "$WORK/version.json" "$TARGET/version.json" ||
+   ! cmp -s "$WORK/hafez.json" "$TARGET/assets/data/hafez.json" ||
    ! cmp -s "$WORK/social-cover-pomegranate.jpg" "$TARGET/assets/images/social-cover-pomegranate.jpg"; then
  say 'FILES INSTALLED, BUT PUBLIC PAGE/ASSET VERIFICATION FAILED. Check web root, routing, cache or CDN transformations.'
  exit 2
@@ -242,7 +253,7 @@ COMPLETE=1
 if [[ -n "$OLD" && -d "$OLD" ]]; then rm -rf -- "$OLD"; OLD=''; fi
 printf '\n============================================================\n'
 printf 'SUCCESS — DONALUZ YALDA 1405 IS READY\n'
-printf 'Live URL: %s\nDocument root: %s\nRevision: %s\n' "$URL" "$WEB_ROOT" "$COMMIT"
-printf 'Verified: build, seven prompts, Abar webfonts, asset links, original MP3 checksum, HTTPS page, static assets and HTTP 206 streaming.\n'
+printf 'Live URL: %s\nDocument root: %s\nVersion: %s\nRevision: %s\n' "$URL" "$WEB_ROOT" "$VERSION" "$COMMIT"
+printf 'Verified: build, seven prompts, 495 Hafez ghazals, fal story assets, Abar and Dabir Jadoo webfonts, asset links, original MP3 checksum, HTTPS page, static assets and HTTP 206 streaming.\n'
 [[ -z "$BACKUP" ]] || printf 'Previous backup: %s\n' "$BACKUP"
 printf '============================================================\n'

@@ -70,6 +70,23 @@ assert '<img src="assets/images/woven-garden.webp" alt="باغ بافته‌شد
 cover = 'https://donaluz.com/landing/yalda-1405/assets/images/social-cover-pomegranate.jpg'
 assert p.meta['og:image'] == p.meta['og:image:secure_url'] == p.meta['twitter:image'] == cover
 assert (Y/'assets/images/social-cover-pomegranate.jpg').is_file()
-assert 'style.css?v=3' in html
+version=(R/'VERSION').read_text().strip()
+assert re.fullmatch(r'\d+\.\d+\.\d+', version)
+assert p.meta['application-version']==version
+assert json.loads((Y/'version.json').read_text())['version']==version
+for asset in ('style.css','app.js','fal.js'):
+    assert f'{asset}?v={version}' in html
+assert html.index('id="prompts"') < html.index('id="fal"') < html.index('id="music"')
+assert html.count('class="copy-icon"')==8, 'All seven prompt cards and modal need the supplied copy icon'
+assert 'ارسال برای دوستانم' in html and 'ارسال برای دوستام' not in html
+assert 'id="fal-download"' in html and 'id="fal-preview"' in html and 'id="fal-full"' in html
+assert (Y/'assets/fonts/Dabir-Jadoo.woff').read_bytes()[:4]==b'wOFF'
+assert f'assets/data/hafez.json?v={version}' in html
+data=json.loads((Y/'assets/data/hafez.json').read_text())
+assert data['count']==495 and len(data['poems'])==495
+assert [poem['id'] for poem in data['poems']]==list(range(1,496))
+assert all(len(poem['couplets'])>=5 and all(len(c)==2 and all(isinstance(v,str) and v.strip() for v in c) for c in poem['couplets']) for poem in data['poems'])
+assert data['license']=='CC BY 4.0' and data['attribution'] and data['mirrorRevision']
 
-print(f'OK: RTL, 7 cards, unique IDs, local assets, navigation, share metadata, deferred MP3, audio SHA256; {sum(bool(r.get("prompt")) for r in records)}/7 prompts ready.')
+
+print(f'OK v{version}: RTL, 7 cards, 495 Hafez ghazals, 8 copy icons, story assets, unique IDs, local assets, navigation, share metadata, deferred MP3, audio SHA256; {sum(bool(r.get("prompt")) for r in records)}/7 prompts ready.')
