@@ -197,12 +197,14 @@ if ! verify '' page.html ||
    ! grep -Fq 'data-abar' "$WORK/page.html" ||
    ! grep -Fq 'Abar-VF.woff2?v=free1' "$WORK/page.html" ||
    ! grep -Fq 'app.js?v=2' "$WORK/page.html" ||
+   ! grep -Fq 'hero-pomegranate-wide.webp' "$WORK/page.html" ||
+   ! grep -Fq 'social-cover-pomegranate.jpg' "$WORK/page.html" ||
    ! verify 'style.css' style.css ||
    ! verify 'app.js' app.js ||
-   ! verify 'assets/images/social-cover.jpg' social-cover.jpg ||
+   ! verify 'assets/images/social-cover-pomegranate.jpg' social-cover-pomegranate.jpg ||
    ! cmp -s "$WORK/style.css" "$TARGET/style.css" ||
    ! cmp -s "$WORK/app.js" "$TARGET/app.js" ||
-   ! cmp -s "$WORK/social-cover.jpg" "$TARGET/assets/images/social-cover.jpg"; then
+   ! cmp -s "$WORK/social-cover-pomegranate.jpg" "$TARGET/assets/images/social-cover-pomegranate.jpg"; then
  say 'FILES INSTALLED, BUT PUBLIC PAGE/ASSET VERIFICATION FAILED. Check web root, routing, cache or CDN transformations.'
  exit 2
 fi
@@ -213,7 +215,7 @@ while IFS= read -r -d '' asset; do
   say "PUBLIC ASSET VERIFICATION FAILED: $relative (wrong file, routing error, cache or CDN transformation)."
   exit 2
  fi
-done < <(find "$TARGET/assets/images" "$TARGET/assets/fonts" -type f ! -name LICENSE.txt ! -name social-cover.jpg -print0)
+done < <(find "$TARGET/assets/images" "$TARGET/assets/fonts" -type f ! -name LICENSE.txt ! -name social-cover-pomegranate.jpg -print0)
 # Validate actual byte-range support rather than just trusting Accept-Ranges.
 if ! curl "${curlopts[@]}" --range 0-1023 --max-filesize 65536 -D "$WORK/audio.headers" "${URL}assets/audio/yalda.mp3?deploy=${nonce}" -o "$WORK/audio.part"; then
  say 'FILES INSTALLED, BUT AUDIO RANGE REQUEST FAILED.'

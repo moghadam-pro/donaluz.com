@@ -13,12 +13,14 @@ for record in records:
     title = escape(record['title'])
     description = escape(record['description'])
     image = escape(record['image'], quote=True)
+    # Preserve intrinsic image ratios for the four new 4:5 portraits.
+    height = 950 if record["image"] in {"woven-chamber", "runway", "woven-garden", "birth-of-light"} else 1350
     text = record.get('prompt')
     prompt = escape(text or 'پرامپت نهایی این قاب به‌زودی اضافه می‌شود.')
     preview = escape((text or "پرامپت نهایی این قاب به‌زودی اضافه می‌شود.").splitlines()[0][:200])
     disabled = '' if text else ' disabled'
     cards.append(f'''<article class="prompt-card reveal" data-prompt-id="{key}">
-      <div class="card-image"><img src="assets/images/{image}.webp" alt="نمونه پرتره یلدایی؛ {title}" width="760" height="1350" loading="lazy" decoding="async"></div>
+      <div class="card-image"><img src="assets/images/{image}.webp" alt="نمونه پرتره یلدایی؛ {title}" width="760" height="{height}" loading="lazy" decoding="async"></div>
       <div class="card-content"><h3>{title}</h3><p>{description}</p>
       <div class="prompt-preview" dir="auto">{preview}</div>
       <div class="card-actions"><button type="button" class="button primary copy-prompt"{disabled}>کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt"{disabled}>متن کامل</button></div>

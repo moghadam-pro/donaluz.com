@@ -13,9 +13,9 @@
 
 ## روایت و تجربه
 
-1. ورود سینمایی: تصویر مناسب اندازه نمایشگر، نور شمع و ذرات نور، باز شدن پیش‌بارگیر با پایان بارگیری تصویر و فونت‌های بالای صفحه.
-2. قصه: نور پس از بلندترین شب، قاب معماری ایرانی، حرکت بر اساس اسکرول.
-3. هفت پرتره: راهنمای سه قدم، هفت کارت مرتبط با کانسپت‌های کاربر، یک خط محوشونده از پرامپت، کپی مستقیم و نمایش متن کامل در modal/bottom sheet.
+1. ورود سینمایی: تصویر «شکوه انار» در دو قاب موبایل و دسکتاپ، تصویر مناسب اندازه نمایشگر، نور شمع و ذرات نور، باز شدن پیش‌بارگیر با پایان بارگیری تصویر و فونت‌های بالای صفحه.
+2. قصه: نور پس از بلندترین شب، تصویر پرتره «باغ بافته‌شده» در قاب ایرانی، حرکت بر اساس اسکرول.
+3. هفت پرتره: راهنمای سه قدم، هفت کارت مرتبط با کانسپت‌های کاربر، یک خط محوشونده از پرامپت، قاب بزرگ‌تر و تمام‌عرض برای «زایش نور»، کپی مستقیم و نمایش متن کامل در modal/bottom sheet.
 4. موسیقی: صفحه پخش، کنترل ثابت توقف/پخش، زمان و seek، دانلود فایل اصلی.
 5. پایان: دعوت به اشتراک لینک و رفتن به Instagram. در دستگاه‌های دارای Web Share API از قابلیت اشتراک‌گذاری دستگاه استفاده می‌شود؛ در بقیه کلیپ‌بورد.
 
@@ -49,7 +49,7 @@
 - title و description فارسی، canonical، robots، lang=fa dir=rtl، یک H1
 - Open Graph و Twitter Card شامل تصویر JPG با ابعاد 1200×630، عنوان/توضیح، URL نهایی و alt
 - WebPage JSON-LD، لینک‌ها و محتوای اصلی بدون نیاز به اجرای JS قابل خواندن است.
-- کاور: `public/assets/images/social-cover.jpg`
+- کاور: `public/assets/images/social-cover-pomegranate.jpg` (۱۲۰۰×۶۳۰، نسخه اختصاصی با تصویر شکوه انار؛ URL جدید برای کش پیش‌نمایش)
 - اگر مسیر نهایی به‌جای /landing/yalda-1405/ تغییر کند، URLهای canonical و OG و JSON-LD و Web Share را تغییر دهید و دوباره بسازید.
 - در sitemap فعلی سایت اصلی مسیر `https://donaluz.com/landing/yalda-1405/` اضافه شود (فایل فعلی sitemap در دسترس نیست؛ بازنویسی خودکار نشده است).
 
@@ -85,7 +85,7 @@ python3 scripts/package_yalda.py
 پس از انتقال به هاست:
 ```sh
 curl -I https://donaluz.com/landing/yalda-1405/
-curl -I https://donaluz.com/landing/yalda-1405/assets/images/social-cover.jpg
+curl -I https://donaluz.com/landing/yalda-1405/assets/images/social-cover-pomegranate.jpg
 curl -sD - -o /dev/null -H 'Range: bytes=0-65535' https://donaluz.com/landing/yalda-1405/assets/audio/yalda.mp3
 ```
 انتظار: پاسخ 200 برای صفحه و cover؛ پاسخ 206 و Content-Range برای درخواست MP3. مسیر قدیمی سایت نیز باید بدون تغییر باز شود. Instagram in-app browser، Safari iOS و Chrome Android را بعد از انتشار بررسی کنید.

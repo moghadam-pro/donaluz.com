@@ -18,12 +18,12 @@ dialog{color:var(--cream);background:#2e1522;border:1px solid var(--border);bord
 .scrolled .topbar .sound-toggle{position:fixed;left:clamp(16px,3vw,42px);top:16px;z-index:75;box-shadow:0 3px 22px #0006}
 /* Seven compositions, with the final dawn portrait as a featured chapter. */
 .prompt-card:nth-child(n){grid-column:span 2}
-.prompt-card:last-child{grid-column:2/span 4;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px}
-.prompt-card:last-child .card-image{aspect-ratio:4/5}
-.prompt-card:last-child .card-content{padding:22px}
+.prompt-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:24px;width:100%;max-width:none;justify-self:stretch}
+.prompt-card:last-child .card-image{aspect-ratio:4/5}.prompt-card:last-child .card-image img{object-fit:contain;object-position:center}
+.prompt-card:last-child .card-content{padding:clamp(20px,3vw,44px)}
 .prompt-preview{mask-image:linear-gradient(to right,#000 62%,transparent 100%);height:35px;line-height:20px}
-@media(max-width:900px){.prompt-card:nth-child(n){grid-column:auto}.prompt-card:last-child{grid-column:1/-1;max-width:none}}
-@media(max-width:700px){.prompt-card:last-child{display:block;grid-column:auto;max-width:none}.prompt-card:last-child .card-content{padding:15px 12px 12px}}
+@media(max-width:900px){.prompt-card:nth-child(n){grid-column:auto}.prompt-card:last-child{grid-column:1/-1;display:block;max-width:640px;justify-self:center;width:100%}}
+@media(max-width:700px){.prompt-card:last-child{display:block;grid-column:auto;max-width:none;width:100%;justify-self:stretch}.prompt-card:last-child .card-content{padding:15px 12px 12px}}
 .mobile-shortcuts{display:none}#dialog-status{font-size:12px;text-align:center;color:var(--gold);margin:8px 0 0}#dialog-status:empty{display:none}
 @media(max-width:700px){.mobile-shortcuts{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12px;margin-top:12px;color:var(--cream)}.mobile-shortcuts a{border-bottom:1px solid var(--border)}}
 
@@ -33,3 +33,7 @@ dialog{color:var(--cream);background:#2e1522;border:1px solid var(--border);bord
 :root[data-abar] .card-content h3{font-size:27px;line-height:1.45}
 :root[data-abar] .dialog-head h2{font-size:29px}
 @media(max-width:700px){:root[data-abar] .hero h1{font-size:clamp(52px,13.6vw,80px);line-height:1.22}:root[data-abar] h2{font-size:clamp(35px,9.4vw,53px)}:root[data-abar] .closing h2{font-size:clamp(53px,13vw,72px)}:root[data-abar] .dialog-head h2{font-size:26px}}
+
+/* Art direction: the woven garden is a full portrait; avoid cropping the carpet and face. */
+.story-frame{width:min(100%,550px);justify-self:center}.story-frame img{aspect-ratio:4/5;object-position:center}
+@media(max-width:700px){.story-frame{width:100%;max-width:480px}}

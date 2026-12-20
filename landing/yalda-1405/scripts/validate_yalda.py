@@ -63,4 +63,13 @@ assert audio.stat().st_size==manifest['size']
 assert hashlib.sha256(audio.read_bytes()).hexdigest()==manifest['sha256']
 assert 'https://www.instagram.com/donaluz_hs/' in html
 assert p.meta['og:image:width']=='1200' and p.meta['og:image:height']=='630'
+# Art direction and social preview must refer to the correct campaign assets.
+assert '<source media="(max-width: 700px)" srcset="assets/images/garden.webp">' in html
+assert 'id="hero-image" src="assets/images/hero-pomegranate-wide.webp"' in html
+assert '<img src="assets/images/woven-garden.webp" alt="باغ بافته‌شده' in html
+cover = 'https://donaluz.com/landing/yalda-1405/assets/images/social-cover-pomegranate.jpg'
+assert p.meta['og:image'] == p.meta['og:image:secure_url'] == p.meta['twitter:image'] == cover
+assert (Y/'assets/images/social-cover-pomegranate.jpg').is_file()
+assert 'style.css?v=3' in html
+
 print(f'OK: RTL, 7 cards, unique IDs, local assets, navigation, share metadata, deferred MP3, audio SHA256; {sum(bool(r.get("prompt")) for r in records)}/7 prompts ready.')
