@@ -1,0 +1,56 @@
+{
+  "size": 31302016,
+  "sha256": "667813ae26820e616f8b5abaa5959afd2952e6c16e73fa4fd7471ed1a3dad453",
+  "parts": [
+    {
+      "name": "yalda.mp3.part-00",
+      "size": 3132000,
+      "sha256": "8871ea53abd1fbb9c10175baa9fe3820ad6c472b2517cded46736cf565de3126"
+    },
+    {
+      "name": "yalda.mp3.part-01",
+      "size": 3132000,
+      "sha256": "6d5b69ee7767d732701d27bbd8243d5eed8b8153484691ba54bf39647e184efd"
+    },
+    {
+      "name": "yalda.mp3.part-02",
+      "size": 3132000,
+      "sha256": "c657d971bf415e9f66510abc62e2a2ca20228c4b2094aba79739beb4027dd8ec"
+    },
+    {
+      "name": "yalda.mp3.part-03",
+      "size": 3132000,
+      "sha256": "be1cd0568fef7298ff93a530f536dfc392d37ac37a562aa9a7dfd9378c07d56b"
+    },
+    {
+      "name": "yalda.mp3.part-04",
+      "size": 3132000,
+      "sha256": "018b3459a69a4d4c52b318b4a6296f6014e5a74a8fd53a412807d19ab93ccb37"
+    },
+    {
+      "name": "yalda.mp3.part-05",
+      "size": 3132000,
+      "sha256": "2092978d73d4c5cef862035f6b089e12838f10a9280cac640bf2bea195f84f1c"
+    },
+    {
+      "name": "yalda.mp3.part-06",
+      "size": 3132000,
+      "sha256": "86d59a9b67464ac3e3a2a064bfe49cd1fd2638d8111c718a612b2e1a305bab70"
+    },
+    {
+      "name": "yalda.mp3.part-07",
+      "size": 3132000,
+      "sha256": "2c45621aa086a9df231f1e8b657e47c18fc940128d95070fd5a1516efc46645a"
+    },
+    {
+      "name": "yalda.mp3.part-08",
+      "size": 3132000,
+      "sha256": "a56d3df8bcc50f3414b77d4dc2dd1c503999b9bdd37e931ee700dd0b67be1bc7"
+    },
+    {
+      "name": "yalda.mp3.part-09",
+      "size": 3114016,
+      "sha256": "9edb6b0c67b1d1c1363db64e7f81d08541da99d0c8c2e1a79947ce71f86a7706"
+    }
+  ]
+}
