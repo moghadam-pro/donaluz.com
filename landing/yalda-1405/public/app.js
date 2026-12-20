@@ -171,7 +171,7 @@
   $('#download-music').addEventListener('click', () => track('yalda_music_download'));
   $('#instagram').addEventListener('click', () => track('yalda_instagram_click'));
   $('#share').addEventListener('click', async () => {
-    const url = 'https://donaluz.com/yalda/';
+    const url = 'https://donaluz.com/landing/yalda-1405/';
     track('yalda_share_click');
     if (navigator.share) {
       try { await navigator.share({title:'یلدا، به روایت تو | دونالوز',text:'این یلدا، قصه‌ات رو خودت بساز.',url}); return; }

@@ -5,10 +5,10 @@
 دومین لندینگ DONALUZ، برای مخاطب فارسی‌زبان (به‌ویژه ورودی موبایل از Instagram).
 هدف: ایجاد حال‌وهوای یلدا، ارائه هدیه کاربردی، کمک به ساخت پرتره شخصی و جذب دنبال‌کننده از طریق اشتراک‌گذاری و Instagram.
 
-- URL نهایی پیشنهادی: `https://donaluz.com/yalda/`
+- URL نهایی پیشنهادی: `https://donaluz.com/landing/yalda-1405/`
 - Instagram تاییدشده: [@donaluz_hs](https://www.instagram.com/donaluz_hs/)
 - مسیر جدا از صفحه اصلی و کمپین قبلی. این ریپو در شروع پروژه خالی بود؛ هیچ فرضی درباره مسیر واقعی سرور نشده و تغییری روی هاست زنده اعمال نشده است.
-- HTML + CSS + JavaScript خالص؛ بدون نیاز به npm، Node.js runtime، API، دیتابیس یا CDN خارجی. ساخت آفلاین با Python 3.11+.
+- HTML + CSS + JavaScript خالص؛ بدون نیاز به npm، Node.js runtime، API، دیتابیس یا CDN خارجی. ساخت آفلاین با Python 3.8+.
 - بدون فرم و بدون جمع‌آوری اطلاعات شخصی. بازدیدکننده عکس را در اپ AI خودش بارگذاری می‌کند، نه در این وب‌سایت.
 
 ## روایت و تجربه
@@ -21,7 +21,7 @@
 
 ## داده پرامپت
 
-`prompts/yalda/original.md` نسخه دست‌نخورده فایل دریافتی است. فایل `prompts/yalda/prompts.json` منبع محتوای نمایش است: عنوان فارسی، توضیح، شناسه تصویر و متن پرامپت انگلیسی.
+`prompts/original.md` نسخه دست‌نخورده فایل دریافتی است. فایل `prompts/prompts.json` منبع محتوای نمایش است: عنوان فارسی، توضیح، شناسه تصویر و متن پرامپت انگلیسی.
 
 هفت مورد در فایل منبع کاربر ثبت شده‌اند. برای استفاده عمومی، فقط در Prompt 01 نام شخصی Hediye به «the woman» تغییر کرده و استفاده از نمونه هنری در صورت موجود بودن اختیاری شده است. شش پرامپت دیگر به‌جز فاصله/خط پایانی، بدون بازنویسی نگهداری شده‌اند.
 
@@ -38,7 +38,7 @@
 
 ## موسیقی و سرعت
 
-فایل ارسالی کاربر حدود ۳۰ دقیقه و دقیقاً 31,302,016 بایت است. به‌علت محدودیت انتقال GitHub، نسخه باینری اصلی در `media/yalda/` به قطعات پشت‌سرهم تقسیم شده است. `scripts/restore_audio.py` قطعات را به فایل `yalda/assets/audio/yalda.mp3` برمی‌گرداند و SHA-256 هر قطعه و فایل نهایی را کنترل می‌کند؛ هیچ افت کیفیت یا تبدیل صدا اتفاق نمی‌افتد.
+فایل ارسالی کاربر حدود ۳۰ دقیقه و دقیقاً 31,302,016 بایت است. به‌علت محدودیت انتقال GitHub، نسخه باینری اصلی در `media/` به قطعات پشت‌سرهم تقسیم شده است. `scripts/restore_audio.py` قطعات را به فایل `public/assets/audio/yalda.mp3` برمی‌گرداند و SHA-256 هر قطعه و فایل نهایی را کنترل می‌کند؛ هیچ افت کیفیت یا تبدیل صدا اتفاق نمی‌افتد.
 
 `<audio preload="none">` در HTML منبع صوتی ندارد. MP3 فقط بعد از تمام شدن پیش‌بارگیر و اولین اسکرول/تعامل یا کلیک کنترل صوت به audio وصل می‌شود. هیچ فایل صوتی برای ورود به صفحه بارگیری نمی‌شود. مرورگرها به‌خصوص Safari و مرورگر داخلی Instagram ممکن است autoplay صدا را مسدود کنند؛ در آن حالت دکمه شروع/پخش در دسترس می‌ماند. پخش پس از تعامل مستقیم تلاش دوباره دارد، توقف دستی محترم شمرده می‌شود و فایل کامل پیش از آغاز پخش دانلود نمی‌شود؛ در هاست production از HTTP byte ranges استفاده شود.
 
@@ -49,20 +49,20 @@
 - title و description فارسی، canonical، robots، lang=fa dir=rtl، یک H1
 - Open Graph و Twitter Card شامل تصویر JPG با ابعاد 1200×630، عنوان/توضیح، URL نهایی و alt
 - WebPage JSON-LD، لینک‌ها و محتوای اصلی بدون نیاز به اجرای JS قابل خواندن است.
-- کاور: `yalda/assets/images/social-cover.jpg`
-- اگر مسیر نهایی به‌جای /yalda/ تغییر کند، URLهای canonical و OG و JSON-LD و Web Share را تغییر دهید و دوباره بسازید.
-- در sitemap فعلی سایت اصلی مسیر `https://donaluz.com/yalda/` اضافه شود (فایل فعلی sitemap در دسترس نیست؛ بازنویسی خودکار نشده است).
+- کاور: `public/assets/images/social-cover.jpg`
+- اگر مسیر نهایی به‌جای /landing/yalda-1405/ تغییر کند، URLهای canonical و OG و JSON-LD و Web Share را تغییر دهید و دوباره بسازید.
+- در sitemap فعلی سایت اصلی مسیر `https://donaluz.com/landing/yalda-1405/` اضافه شود (فایل فعلی sitemap در دسترس نیست؛ بازنویسی خودکار نشده است).
 
 ## ساخت و اجرا
 
-از ریشه ریپو:
+از دایرکتوری پروژه `landing/yalda-1405/`:
 ```sh
 python3 scripts/build_yalda.py
 python3 scripts/restore_audio.py
 python3 scripts/validate_yalda.py --release
-python3 -m http.server 8080
+python3 -m http.server 8080 --directory public
 ```
-برای پیش‌نمایش محلی: http://localhost:8080/yalda/
+برای پیش‌نمایش محلی: http://localhost:8080/
 
 Python http.server برای بازبینی توسعه مناسب است، نه استریم production؛ قابلیت Range را روی وب‌سرور اصلی بررسی کنید.
 
@@ -70,26 +70,26 @@ Python http.server برای بازبینی توسعه مناسب است، نه �
 ```sh
 python3 scripts/package_yalda.py
 ```
-خروجی `dist/yalda.zip` یک دایرکتوری `yalda/` کامل حاوی MP3 بازسازی‌شده است. فایل ZIP را در document root واقعی هاست استخراج کنید. صفحه قدیمی و فایل‌های ریشه فعلی را جایگزین نکنید. به سرور فقط دایرکتوری `yalda/` را منتقل کنید؛ templates، prompts، scripts و media مربوط به توسعه و ریپو هستند.
+خروجی `dist/yalda-1405.zip` یک دایرکتوری `landing/yalda-1405/` کامل حاوی MP3 بازسازی‌شده است. فایل ZIP را در document root واقعی هاست استخراج کنید. صفحه قدیمی و فایل‌های ریشه فعلی را جایگزین نکنید. به سرور فقط دایرکتوری `landing/yalda-1405/` را منتقل کنید؛ templates، prompts، scripts و media مربوط به توسعه و ریپو هستند.
 
 ## Nginx و Apache
 
-هردو عموماً با HTML/CSS/JS/WebP/MP3 به‌صورت static سازگارند. نیازی به reverse proxy، PHP یا اجرای سرویس دیگری نیست. در Nginx می‌توان از روال استاندارد `try_files $uri $uri/ =404;` در location فعلی استفاده کرد؛ در Apache DirectoryIndex index.html باید فعال باشد. در صورت استفاده از CMS، /yalda/ باید از fallback روت برنامه مستثنی شود. تنظیمات production موجود را خودسرانه بازنویسی نکنید.
+هردو عموماً با HTML/CSS/JS/WebP/MP3 به‌صورت static سازگارند. نیازی به reverse proxy، PHP یا اجرای سرویس دیگری نیست. در Nginx می‌توان از روال استاندارد `try_files $uri $uri/ =404;` در location فعلی استفاده کرد؛ در Apache DirectoryIndex index.html باید فعال باشد. در صورت استفاده از CMS، /landing/yalda-1405/ باید از fallback روت برنامه مستثنی شود. تنظیمات production موجود را خودسرانه بازنویسی نکنید.
 
 در MIME types مطمئن شوید mp3 به audio/mpeg، webp به image/webp، woff به font/woff و jpg به image/jpeg نگاشت می‌شوند. gzip یا Brotli فقط برای متن، HTML/JS/CSS؛ نه MP3 و WebP. سیاست کش پیشنهادی HTML: revalidate، asset: چند روز با تغییر version/path در انتشارهای بعدی. HTTPS برای Clipboard API و Web Share ضروری است.
 
 پس از انتقال به هاست:
 ```sh
-curl -I https://donaluz.com/yalda/
-curl -I https://donaluz.com/yalda/assets/images/social-cover.jpg
-curl -sD - -o /dev/null -H 'Range: bytes=0-65535' https://donaluz.com/yalda/assets/audio/yalda.mp3
+curl -I https://donaluz.com/landing/yalda-1405/
+curl -I https://donaluz.com/landing/yalda-1405/assets/images/social-cover.jpg
+curl -sD - -o /dev/null -H 'Range: bytes=0-65535' https://donaluz.com/landing/yalda-1405/assets/audio/yalda.mp3
 ```
 انتظار: پاسخ 200 برای صفحه و cover؛ پاسخ 206 و Content-Range برای درخواست MP3. مسیر قدیمی سایت نیز باید بدون تغییر باز شود. Instagram in-app browser، Safari iOS و Chrome Android را بعد از انتشار بررسی کنید.
 
 ## معیارهای QA
 
 - تست‌های آفلاین ساخت، لینک محلی، RTL، H1، ۷ کارت، یکتایی ID، متا‌ها، وجود فایل‌ها، حالت release و checksum صوت: `python3 scripts/validate_yalda.py --release`.
-- بررسی نحوی JavaScript: `node --check yalda/app.js`.
+- بررسی نحوی JavaScript: `node --check public/app.js`.
 - تست دستی روی iPhone و Android: شروع بدون انتظار MP3، حالت blocked autoplay، دکمه پخش و توقف، seek، دانلود، کپی هر هفت پرامپت، نمایش مودال و باتم‌شیت، ارسال لینک، انتقال Instagram و حالت کاهش حرکت.
 - بررسی مشاهده تصویر preview لینک پس از انتشار، با لینک واقعی. انتشار و دسترسی به سرور در این مرحله تایید نشده است.
 
@@ -104,3 +104,7 @@ curl -sD - -o /dev/null -H 'Range: bytes=0-65535' https://donaluz.com/yalda/asse
 ## نمونه تصویر و منبع
 
 تصاویر اولیه hero و سه پرامپت آغازین از مجموعه یلدایی ارسالی توسط Sayid Moghadam انتخاب شده‌اند؛ نمونه‌های جدید بر اساس عکس مرجع هدیه و کانسپت‌های «راز زمرد»، «ران‌وی سرخ»، «باغ بافته‌شده» و «زایش نور» تولید شده‌اند و به‌صورت WebP برای سایت بهینه شده‌اند. این‌ها نمونه هنری هستند، نه پیش‌نمایش تضمینی هر ابزار تصویرساز.
+
+## استقرار خودکار روی سرور
+
+از مسیر `landing/yalda-1405/deploy.sh` استفاده کنید. راهنمای فرمان در README پروژه است. اسکریپت فقط پوشه public را در `DOCUMENT_ROOT/landing/yalda-1405` نصب می‌کند، نسخه قبلی یلدا را پشتیبان می‌گیرد، تنظیمات وب‌سرور و لندینگ GTA VI را تغییر نمی‌دهد و پاسخ HTTPS صفحه، CSS، JS، کاور و پاسخ واقعی HTTP Range موسیقی را بررسی می‌کند. در صورت عدم تشخیص قطعی document root، مسیر را صریحاً با `--web-root` بدهید.

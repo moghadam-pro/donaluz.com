@@ -3,11 +3,14 @@
 from pathlib import Path
 import hashlib, json, os, tempfile
 ROOT = Path(__file__).resolve().parents[1]
-manifest = json.loads((ROOT/'media/yalda/manifest.json').read_text())
-destination = ROOT / 'yalda/assets/audio/yalda.mp3'
+manifest = json.loads((ROOT/'media/manifest.json').read_text())
+destination = ROOT / 'public/assets/audio/yalda.mp3'
 def sha(path):
     with path.open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+        h = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(chunk)
+        return h.hexdigest()
 if destination.exists() and destination.stat().st_size == manifest['size'] and sha(destination) == manifest['sha256']:
     print('Audio verified:', destination)
 else:
@@ -16,7 +19,7 @@ else:
         temp = Path(out.name)
         try:
             for part in manifest['parts']:
-                segment = ROOT / 'media/yalda' / part['name']
+                segment = ROOT / 'media' / part['name']
                 if segment.stat().st_size != part['size'] or sha(segment) != part['sha256']:
                     raise ValueError(f"Invalid audio part: {segment.name}")
                 with segment.open('rb') as src:

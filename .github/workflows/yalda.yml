@@ -1,13 +1,9 @@
-name: Build Yalda campaign
+name: Build Yalda 1405 campaign
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'yalda/**'
-      - 'templates/yalda/**'
-      - 'prompts/yalda/**'
-      - 'media/yalda/**'
-      - 'scripts/**'
+      - 'landing/yalda-1405/**'
       - '.github/workflows/yalda.yml'
 permissions:
   contents: read
@@ -22,10 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check yalda/app.js
-      - run: python scripts/package_yalda.py
+      - run: bash -n landing/yalda-1405/deploy.sh
+      - run: node --check landing/yalda-1405/public/app.js
+      - run: python landing/yalda-1405/scripts/package_yalda.py
       - uses: actions/upload-artifact@v4
         with:
-          name: donaluz-yalda-static
-          path: dist/yalda.zip
+          name: donaluz-yalda-1405-static
+          path: landing/yalda-1405/dist/yalda-1405.zip
           if-no-files-found: error

@@ -4,6 +4,3 @@ __pycache__/
 node_modules/
 .env
 dist/
-
-# Rebuilt from media/yalda/ parts
-yalda/assets/audio/yalda.mp3

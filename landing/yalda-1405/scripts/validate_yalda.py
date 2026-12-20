@@ -4,7 +4,7 @@ import argparse, hashlib, json, re
 from html.parser import HTMLParser
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
-Y = R / 'yalda'
+Y = R / 'public'
 parser=argparse.ArgumentParser()
 parser.add_argument('--release', action='store_true')
 release=parser.parse_args().release
@@ -39,8 +39,8 @@ for ref in p.refs: assert (Y/ref).is_file(),f'Missing asset: {ref}'
 for anchor in re.findall(r'href="#([^"]+)"',html): assert anchor in p.ids, f'Missing anchor: {anchor}'
 for key in ('description','og:title','og:description','og:image','og:url','twitter:card','twitter:image'):
     assert p.meta.get(key),key
-assert 'https://donaluz.com/yalda/' in html
-records=json.loads((R/'prompts/yalda/prompts.json').read_text())
+assert 'https://donaluz.com/landing/yalda-1405/' in html
+records=json.loads((R/'prompts/prompts.json').read_text())
 assert len(records)==7 and len({r['id'] for r in records})==7
 assert html.count('class="prompt-card reveal"')==7
 assert html.count('class="prompt-data"')==7
@@ -50,7 +50,7 @@ if release:
     assert p.prompt_texts==[r['prompt'] for r in records], 'Prompt text changed during generation'
 else:
     assert p.disabled==sum(2 for r in records if not r.get('prompt')), 'Incorrect disabled prompt buttons'
-manifest=json.loads((R/'media/yalda/manifest.json').read_text())
+manifest=json.loads((R/'media/manifest.json').read_text())
 audio=Y/'assets/audio/yalda.mp3'
 assert audio.stat().st_size==manifest['size']
 assert hashlib.sha256(audio.read_bytes()).hexdigest()==manifest['sha256']

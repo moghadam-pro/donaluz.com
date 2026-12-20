@@ -3,7 +3,7 @@
 import html, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-records = json.loads((ROOT / 'prompts/yalda/prompts.json').read_text())
+records = json.loads((ROOT / 'prompts/prompts.json').read_text())
 assert len(records) == 7
 assert len({item['id'] for item in records}) == 7
 escape = html.escape
@@ -24,6 +24,6 @@ for record in records:
       <div class="card-actions"><button type="button" class="button primary copy-prompt"{disabled}>کپی پرامپت <span aria-hidden="true">▢</span></button><button type="button" class="view-prompt"{disabled}>متن کامل</button></div>
       <template class="prompt-data">{prompt}</template>
       </div></article>''')
-template = (ROOT / 'templates/yalda/index.html').read_text()
-(ROOT / 'yalda/index.html').write_text(template.replace('<!-- PROMPT_CARDS -->', '\n'.join(cards)))
+template = (ROOT / 'templates/index.html').read_text()
+(ROOT / 'public/index.html').write_text(template.replace('<!-- PROMPT_CARDS -->', '\n'.join(cards)))
 print('Built Yalda page:', sum(bool(r.get('prompt')) for r in records), '/ 7 final prompts')
