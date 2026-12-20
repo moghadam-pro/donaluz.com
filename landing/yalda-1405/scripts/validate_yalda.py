@@ -3,11 +3,14 @@
 import argparse, hashlib, json, re
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 R = Path(__file__).resolve().parents[1]
 Y = R / 'public'
 parser=argparse.ArgumentParser()
 parser.add_argument('--release', action='store_true')
-release=parser.parse_args().release
+parser.add_argument('--require-abar', action='store_true')
+args=parser.parse_args()
+release=args.release
 class CampaignParser(HTMLParser):
     def __init__(self):
         super().__init__(); self.ids=set(); self.refs=[]; self.meta={}; self.h1=0;self.disabled=0; self.prompt_texts=[]; self.inside_prompt=False
@@ -25,7 +28,7 @@ class CampaignParser(HTMLParser):
             if attr in a:
                 value=a[attr]
                 if value and not value.startswith(('http','#','mailto:','data:')):
-                    self.refs.append(value)
+                    self.refs.append(urlsplit(value).path)
         if tag=='audio': assert a.get('preload')=='none' and 'src' not in a, 'Audio must not load initially'
     def handle_endtag(self, tag):
         if tag=='template': self.inside_prompt=False
@@ -34,7 +37,11 @@ class CampaignParser(HTMLParser):
 html=Y.joinpath('index.html').read_text()
 p=CampaignParser();p.feed(html)
 assert p.h1==1
-assert '<html lang="fa" dir="rtl">' in html
+assert re.search(r'<html lang="fa" dir="rtl"(?: data-abar)?>', html)
+if args.require_abar:
+    assert 'data-abar' in html and 'font-family:Abar' in html, 'Abar not enabled'
+    for name, magic in [('Abar-VF.woff2', b'wOF2'), ('Abar-VF.woff', b'wOFF')]:
+        assert (Y/'assets/fonts'/name).read_bytes()[:4] == magic, f'Missing/invalid {name}'
 for ref in p.refs: assert (Y/ref).is_file(),f'Missing asset: {ref}'
 for anchor in re.findall(r'href="#([^"]+)"',html): assert anchor in p.ids, f'Missing anchor: {anchor}'
 for key in ('description','og:title','og:description','og:image','og:url','twitter:card','twitter:image'):

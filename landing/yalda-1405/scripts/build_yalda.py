@@ -25,5 +25,20 @@ for record in records:
       <template class="prompt-data">{prompt}</template>
       </div></article>''')
 template = (ROOT / 'templates/index.html').read_text()
+# Licensed Abar files are provided privately on the production host, not in GitHub.
+fonts = ROOT / 'public/assets/fonts'
+abar = [fonts / 'Abar-VF.woff2', fonts / 'Abar-VF.woff']
+if any(path.exists() for path in abar):
+    assert all(path.is_file() for path in abar), 'Both private Abar webfonts are required'
+    for path, signature in zip(abar, (b'wOF2', b'wOFF')):
+        assert path.read_bytes()[:4] == signature, f'Invalid font: {path.name}'
+    preload = '<link rel="preload" href="assets/fonts/Abar-VF.woff2" as="font" type="font/woff2" crossorigin>'
+    style = """<style>@font-face{font-family:Abar;src:url('assets/fonts/Abar-VF.woff2') format('woff2'),url('assets/fonts/Abar-VF.woff') format('woff');font-weight:100 950;font-style:normal;font-display:swap}:root{--body:Abar,DonBody,Tahoma,sans-serif;--display:Abar,DonDisplay,Tahoma,sans-serif}</style>"""
+    # The data attribute scopes typography adjustments without touching the SEO language/direction.
+    template = template.replace('<html lang="fa" dir="rtl">', '<html lang="fa" dir="rtl" data-abar>')
+else:
+    preload = '<link rel="preload" href="assets/fonts/display.woff" as="font" type="font/woff" crossorigin>'
+    style = ''
+template = template.replace('<!-- CAMPAIGN_FONT_PRELOAD -->', preload).replace('<!-- CAMPAIGN_FONT_STYLE -->', style)
 (ROOT / 'public/index.html').write_text(template.replace('<!-- PROMPT_CARDS -->', '\n'.join(cards)))
 print('Built Yalda page:', sum(bool(r.get('prompt')) for r in records), '/ 7 final prompts')

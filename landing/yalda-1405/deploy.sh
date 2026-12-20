@@ -7,6 +7,7 @@ PROJECT='landing/yalda-1405'
 URL='https://donaluz.com/landing/yalda-1405/'
 WEB_ROOT="${DONALUZ_WEB_ROOT:-}"
 SOURCE=''
+FONT_DIR="${DONALUZ_FONT_DIR:-$HOME/donaluz-fonts}"
 SKIP_HTTP=0
 NO_INSTALL=0
 WORK=''
@@ -23,15 +24,19 @@ usage(){
   cat <<'USAGE'
 Usage: bash deploy.sh [--web-root /absolute/document/root] [--no-install]
                       [--source /path/to/landing/yalda-1405] [--skip-http-check]
+                      [--font-dir /private/path/to/fonts]
 Defaults: auto-detect host root via landing/gta-vi, read main from GitHub,
           install missing git/python3/curl only, validate public HTTPS and audio Range.
 --source: build from a local copy instead of GitHub, for testing or offline use.
+--font-dir: private directory with Abar-VF.woff2 and Abar-VF.woff (default: $HOME/donaluz-fonts).
+            Existing installed Abar files are reused when no private directory is available.
 --skip-http-check: install files but explicitly report external checks pending.
 USAGE
 }
 while (($#)); do
  case "$1" in
   --web-root) (($#>=2)) || fail 'Missing --web-root value'; WEB_ROOT="$2"; shift 2;;
+  --font-dir) (($#>=2)) || fail 'Missing --font-dir value'; FONT_DIR="$2"; shift 2;;
   --source) (($#>=2)) || fail 'Missing --source value'; SOURCE="$2"; shift 2;;
   --no-install) NO_INSTALL=1; shift;;
   --skip-http-check) SKIP_HTTP=1; shift;;
@@ -86,6 +91,16 @@ TARGET="$LANDING/yalda-1405"
 [[ ! -e "$TARGET" || -d "$TARGET" ]] || fail 'Target exists but is not a directory.'
 [[ -w "$LANDING" ]] || fail "No write permission for $LANDING. Run with suitable permissions."
 say "Document root: $WEB_ROOT"
+# The licensed font binaries are never fetched from the public repository.
+# Reuse the installed pair for later updates if the private folder is unavailable.
+if [[ ! -f "$FONT_DIR/Abar-VF.woff2" || ! -f "$FONT_DIR/Abar-VF.woff" ]]; then
+ if [[ -f "$TARGET/assets/fonts/Abar-VF.woff2" && -f "$TARGET/assets/fonts/Abar-VF.woff" ]]; then
+   FONT_DIR="$TARGET/assets/fonts"
+ else
+   fail "Abar fonts missing. Upload Abar-VF.woff2 and Abar-VF.woff to $FONT_DIR (or pass --font-dir). No files changed."
+ fi
+fi
+say "Using privately supplied Abar webfonts: $FONT_DIR"
 lock_candidate="$LANDING/.yalda-1405.deploy.lock"
 mkdir -- "$lock_candidate" || fail 'Another deployment may be running. Inspect the lock directory before retrying.'
 LOCK="$lock_candidate"
@@ -125,10 +140,15 @@ else
 fi
 say "Source revision: $COMMIT"
 [[ -f "$SOURCE/scripts/build_yalda.py" && -f "$SOURCE/media/manifest.json" ]] || fail 'Campaign source is incomplete.'
-say 'Generating page, reconstructing original music, and validating all assets...'
+say 'Generating page with private Abar font, reconstructing original music, and validating all assets...'
+mkdir -p "$SOURCE/public/assets/fonts"
+for font in Abar-VF.woff2 Abar-VF.woff; do
+ install -m 644 -- "$FONT_DIR/$font" "$SOURCE/public/assets/fonts/$font"
+ cmp -s "$FONT_DIR/$font" "$SOURCE/public/assets/fonts/$font" || fail "Font copy failed: $font"
+done
 python3 "$SOURCE/scripts/build_yalda.py"
 python3 "$SOURCE/scripts/restore_audio.py"
-python3 "$SOURCE/scripts/validate_yalda.py" --release
+python3 "$SOURCE/scripts/validate_yalda.py" --release --require-abar
 if command -v node >/dev/null 2>&1; then node --check "$SOURCE/public/app.js"; fi
 # Prevent deploying symlinks or source documents to the public directory.
 if [[ -n "$(find "$SOURCE/public" -type l -print -quit)" ]]; then fail 'Unexpected symlink in public files.'; fi
@@ -176,6 +196,8 @@ verify(){
 if ! verify '' page.html ||
    ! grep -Fq 'https://donaluz.com/landing/yalda-1405/' "$WORK/page.html" ||
    ! grep -Fq 'data-prompt-id="dawn"' "$WORK/page.html" ||
+   ! grep -Fq 'data-abar' "$WORK/page.html" ||
+   ! grep -Fq 'app.js?v=2' "$WORK/page.html" ||
    ! verify 'style.css' style.css ||
    ! verify 'app.js' app.js ||
    ! verify 'assets/images/social-cover.jpg' social-cover.jpg ||
@@ -220,6 +242,6 @@ if [[ -n "$OLD" && -d "$OLD" ]]; then rm -rf -- "$OLD"; OLD=''; fi
 printf '\n============================================================\n'
 printf 'SUCCESS — DONALUZ YALDA 1405 IS READY\n'
 printf 'Live URL: %s\nDocument root: %s\nRevision: %s\n' "$URL" "$WEB_ROOT" "$COMMIT"
-printf 'Verified: build, seven prompts, asset links, original MP3 checksum, HTTPS page, static assets and HTTP 206 streaming.\n'
+printf 'Verified: build, seven prompts, private Abar fonts, asset links, original MP3 checksum, HTTPS page, static assets and HTTP 206 streaming.\n'
 [[ -z "$BACKUP" ]] || printf 'Previous backup: %s\n' "$BACKUP"
 printf '============================================================\n'

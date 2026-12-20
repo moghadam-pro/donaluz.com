@@ -10,7 +10,8 @@
   const status = $('#audio-status');
   const seek = $('#seek');
   const progress = $('.scroll-progress');
-  let ready = false, autoplayAttempted = false, userPaused = false, audioActive = false;
+  let ready = false, userPaused = false, audioActive = false;
+  let needsGesture = false, playPending = false, playGeneration = 0;
   let toastTimer;
   // Optional first-party campaign event hooks; no tracker or network request is installed.
   const track = (name, extra = {}) => {
@@ -32,47 +33,73 @@
   };
   const updateAudioControls = () => {
     const playing = audioActive && !audio.paused && !audio.ended;
+    const canStop = playing || playPending;
     document.body.classList.toggle('body-playing', playing);
     $$('[data-sound]').forEach(el => {
       el.classList.toggle('playing', playing);
-      el.setAttribute('aria-pressed', String(playing));
-      el.setAttribute('aria-label', playing ? 'توقف موسیقی' : 'پخش موسیقی');
+      el.setAttribute('aria-pressed', String(canStop));
+      el.setAttribute('aria-label', canStop ? 'توقف موسیقی' : 'پخش موسیقی');
       const label = $('[data-sound-label]', el);
-      if (label) label.textContent = playing ? 'توقف موسیقی' : 'پخش موسیقی';
+      if (label) label.textContent = canStop ? 'توقف موسیقی' : 'پخش موسیقی';
       const icon = $('[data-play-icon]', el);
-      if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
+      if (icon) icon.textContent = canStop ? 'Ⅱ' : '▶';
     });
   };
   const play = async (explicit = false) => {
-    if (!explicit && (userPaused || autoplayAttempted)) return;
-    if (!explicit) autoplayAttempted = true;
+    if (!ready || playPending || (audioActive && !audio.paused) || (!explicit && userPaused)) return;
     if (explicit) userPaused = false;
+    needsGesture = false;
+    const generation = ++playGeneration;
+    playPending = true;
     activateAudio();
     if (explicit && audio.error) audio.load();
     audio.volume = 0.55;
     status.textContent = 'در حال آماده‌سازی موسیقی…';
-    try { await audio.play(); }
-    catch (error) {
-      status.textContent = error.name === 'NotAllowedError' ? 'برای پخش، روی دکمه بزن' : 'پخش انجام نشد؛ دوباره امتحان کن';
+    updateAudioControls();
+    try {
+      // Call synchronously in gesture handlers, before any await, for mobile browsers.
+      await audio.play();
+      if (generation !== playGeneration) return;
+      playPending = false;
       updateAudioControls();
-      if (explicit && error.name !== 'NotAllowedError') toast('فعلاً امکان پخش موسیقی وجود ندارد.');
+    } catch (error) {
+      if (generation !== playGeneration) return;
+      playPending = false;
+      needsGesture = error.name === 'NotAllowedError' && !userPaused;
+      status.textContent = needsGesture ? 'با اولین لمس، موسیقی پخش می‌شود' : 'پخش انجام نشد؛ دوباره امتحان کن';
+      updateAudioControls();
+      if (explicit && !needsGesture) toast('فعلاً امکان پخش موسیقی وجود ندارد.');
     }
   };
+  const pause = () => {
+    userPaused = true;
+    needsGesture = false;
+    playPending = false;
+    ++playGeneration; // Ignore a stale play promise if the user stopped while buffering.
+    audio.pause();
+    status.textContent = 'متوقف شده';
+    updateAudioControls();
+  };
   $$('[data-sound]').forEach(button => button.addEventListener('click', () => {
-    if (audioActive && !audio.paused) { userPaused = true; audio.pause(); }
+    if (playPending || (audioActive && !audio.paused)) pause();
     else play(true);
   }));
-  const initialGesture = (event) => {
-    if (!ready || userPaused || (event.target instanceof Element && event.target.closest('[data-sound], button, a:not(#enter), input, dialog'))) return;
-    if (!audio.paused) return;
-    // Browsers may require an explicit user activation; a tap can retry a blocked scroll attempt.
-    if (!autoplayAttempted || audioActive) play(true);
+  const initialGesture = event => {
+    if (!ready || userPaused || !needsGesture || playPending || !audio.paused) return;
+    if (event.target instanceof Element && event.target.closest('[data-sound]')) return;
+    if (event.type === 'keydown' && (event.key === 'Escape' || event.ctrlKey || event.metaKey || event.altKey || event.repeat)) return;
+    // A real tap/click/key press can unlock audio that autoplay policy blocked.
+    play();
   };
-  document.addEventListener('pointerup', initialGesture, {passive:true, once:false});
-  $('#enter').addEventListener('click', () => { if (audio.paused && !userPaused) play(true); });
+  for (const type of ['pointerup', 'touchend', 'click', 'keydown']) {
+    document.addEventListener(type, initialGesture, {passive:true, capture:true});
+  }
   const removeLoader = () => {
     if (ready) return;
-    ready = true; loader.classList.add('done');
+    ready = true;
+    loader.classList.add('done');
+    // Attempt audible autoplay immediately, never during the critical loader.
+    play();
   };
   const imageReady = hero.complete ? Promise.resolve() : new Promise(resolve => {
     hero.addEventListener('load', resolve, {once:true});
@@ -91,7 +118,6 @@
       progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, max > 0 ? scrollY / max : 0)) + ')';
       if (!reducedMotion.matches && scrollY < innerHeight * 1.2) document.documentElement.style.setProperty('--parallax', Math.min(scrollY * .13, 115) + 'px');
       document.body.classList.toggle('scrolled', scrollY > 190);
-      if (ready && scrollY > 60 && audio.paused && !userPaused && !autoplayAttempted) play();
       ticking = false;
     });
   };
@@ -104,7 +130,7 @@
     document.documentElement.classList.add('motion-ready');
     $$('.reveal').forEach(el => observer.observe(el));
   }
-  audio.addEventListener('playing', () => { status.textContent = 'در حال پخش'; updateAudioControls(); });
+  audio.addEventListener('playing', () => { if (userPaused) { audio.pause(); return; } playPending = false; needsGesture = false; status.textContent = 'در حال پخش'; updateAudioControls(); });
   audio.addEventListener('pause', () => { status.textContent = 'متوقف شده'; updateAudioControls(); });
   audio.addEventListener('waiting', () => { status.textContent = 'در حال دریافت موسیقی…'; });
   audio.addEventListener('error', () => { status.textContent = 'خطا در دریافت موسیقی؛ دوباره تلاش کن'; updateAudioControls(); });

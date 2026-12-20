@@ -16,6 +16,8 @@ A self-contained RTL static landing page. All project data, images, music, scrip
 
 ## Deploy from GitHub
 
+One-time prerequisite: securely place the licensed `Abar-VF.woff2` and `Abar-VF.woff` in `$HOME/donaluz-fonts` on the server (or pass `--font-dir /private/path`). The deployment script installs and verifies these files locally; they must never be committed to this public repository. Subsequent updates can reuse the previously installed pair. A public CI build uses the bundled Noto fallback.
+
 Download the script and run it on the existing host:
 
 ```sh
