@@ -2,6 +2,6 @@
 public/assets/audio/yalda.mp3
 dist/
 
-# Licensed fonts are installed privately by deploy.sh; never commit either file.
-public/assets/fonts/Abar-VF.woff
-public/assets/fonts/Abar-VF.woff2
+# Desktop font files and any private font copies are not part of the web package.
+*.ttf
+private-fonts/

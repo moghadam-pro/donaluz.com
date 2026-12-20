@@ -27,7 +27,7 @@ dialog{color:var(--cream);background:#2e1522;border:1px solid var(--border);bord
 .mobile-shortcuts{display:none}#dialog-status{font-size:12px;text-align:center;color:var(--gold);margin:8px 0 0}#dialog-status:empty{display:none}
 @media(max-width:700px){.mobile-shortcuts{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12px;margin-top:12px;color:var(--cream)}.mobile-shortcuts a{border-bottom:1px solid var(--border)}}
 
-/* Abar is a licensed variable font, enabled by the private deployment build. */
+/* Abar variable font is enabled by the campaign build. */
 :root[data-abar] .hero h1{letter-spacing:0;line-height:1.24;font-size:clamp(57px,7.6vw,119px)}
 :root[data-abar] h2{letter-spacing:0;line-height:1.35}
 :root[data-abar] .card-content h3{font-size:27px;line-height:1.45}
