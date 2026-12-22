@@ -1,0 +1,6 @@
+node_modules/
+data/
+*.log
+
+# Locally staged campaign; canonical sources live under /landing.
+/public/landing/gta-vi/

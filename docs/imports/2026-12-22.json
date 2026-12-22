@@ -1,0 +1,110 @@
+{
+  "source": "User-provided files",
+  "canonical_source_archive": "website/archive/donaluz-site-v3.zip",
+  "files": [
+    {
+      "original_filename": "DonaLuz Skydiving Adventure.webp",
+      "repository_path": "assets/brand/skydiving/donaluz-skydiving-adventure.webp",
+      "bytes": 251082,
+      "sha256": "584fc4035f24a7d5aaebe19f164e5c8351b754fb56d8a86712fe7d3741a36873",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "original_filename": "DonaLuz Sunset Skydive Selfie.webp",
+      "repository_path": "assets/brand/skydiving/donaluz-sunset-skydive-selfie.webp",
+      "bytes": 264388,
+      "sha256": "893217d07fc57f422428de7752b3888054fd04143f692ca1ee922197942ec9d1",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "original_filename": "Golden Skydiving Adventure with DonaLuz.webp",
+      "repository_path": "assets/brand/skydiving/golden-skydiving-adventure-with-donaluz.webp",
+      "bytes": 259724,
+      "sha256": "f99b3ef2649b81cfb2966d1d6a1b169f51377109dbe792271dd13216c4529386",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "original_filename": "Golden Skydiving Freedom at Sunset.webp",
+      "repository_path": "assets/brand/skydiving/golden-skydiving-freedom-at-sunset.webp",
+      "bytes": 250082,
+      "sha256": "a19ed1860a60bf5d3019b718e3848af7527ff1e1c2377240292862d1711aa891",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "original_filename": "Sunset Skydiving Adventure Couple.webp",
+      "repository_path": "assets/brand/skydiving/sunset-skydiving-adventure-couple.webp",
+      "bytes": 241134,
+      "sha256": "d1ba7c2469a98fcdeaad90f543f90a06b8ba6bdba330244f87264b6fb97eac20",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "original_filename": "youtube-cover.webp",
+      "repository_path": "assets/social/youtube/youtube-cover.webp",
+      "bytes": 317520,
+      "sha256": "115067cf702b6026af0eb28cdd7000f5883fef089a7deb34f21bf32f5091bb17",
+      "width": 2048,
+      "height": 1152
+    },
+    {
+      "original_filename": "photo_2026-11-19 18.36.42.webp",
+      "repository_path": "landing/gta-vi/source/images/hediye-portrait.webp",
+      "bytes": 222186,
+      "sha256": "0b60baa0625564c3bbbe95aecf3ab9fe83a3cf071915d8109440182a36dd0722",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "original_filename": "photo_2026-11-19 18.36.44.webp",
+      "repository_path": "landing/gta-vi/source/images/couple-car-poster.webp",
+      "bytes": 187032,
+      "sha256": "b118ce5a690f057d6abf52bfa4bdf0ba8836bebc7d73f6c64be1fdb044dc5a76",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "original_filename": "photo_2026-11-19 18.36.45.webp",
+      "repository_path": "landing/gta-vi/source/images/couple-vice-city-poster.webp",
+      "bytes": 213214,
+      "sha256": "8a27e9a2094f504081ab3fa397f020f2cbb27c1ab83ca9daff4e2ccb0414f36b",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "original_filename": "photo_2026-11-19 18.36.47.webp",
+      "repository_path": "landing/gta-vi/source/images/sayid-portrait.webp",
+      "bytes": 203168,
+      "sha256": "e1be4fafa21de9da32534d99d984beb66198063002995ec07ca06a1ab56416d4",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "original_filename": "donaluz-landing.zip",
+      "repository_path": "website/archive/donaluz-landing.zip",
+      "bytes": 496721,
+      "sha256": "301bf78a7f533a5e3c53e29c58df1da7f3397bc8363ae286db0d147d19d2ae77"
+    },
+    {
+      "original_filename": "donaluz-landing-v2.zip",
+      "repository_path": "website/archive/donaluz-landing-v2.zip",
+      "bytes": 413114,
+      "sha256": "d12a5501a9e17fe3cf0d2f12094409f1b502488af26478b1cfa47a145310a818"
+    },
+    {
+      "original_filename": "donaluz-site-v3.zip",
+      "repository_path": "website/archive/donaluz-site-v3.zip",
+      "bytes": 1545727,
+      "sha256": "bbed11ee636a5b0c1e9951d2d9c6c3098e15ce5fa09a494b7c46baaa38de6533"
+    },
+    {
+      "original_filename": "landing-gta-vi.zip",
+      "repository_path": "landing/gta-vi/archive/landing-gta-vi.zip",
+      "bytes": 716938,
+      "sha256": "55be2f623838116150de80f7c2be2ee2ce3488e9782c2889e5cd2c3108ad35bd"
+    }
+  ]
+}

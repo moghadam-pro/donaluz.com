@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>donaluz — Coming soon</title>
+  <meta name="description" content="donaluz — two engineers, one road, a thousand stories. Travel, experiences and the people we meet along the way. Website coming soon." />
+  <meta name="theme-color" content="#0e0b09" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:title" content="donaluz — Coming soon" />
+  <meta property="og:description" content="Two engineers, one road, a thousand stories." />
+  <meta property="og:image" content="https://donaluz.com/assets/img/og.jpg" />
+  <meta property="og:url" content="https://donaluz.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/img/couple.webp" as="image" media="(min-width: 700px)" />
+  <link rel="preload" href="/assets/img/couple-sm.webp" as="image" media="(max-width: 699px)" />
+  <link rel="stylesheet" href="/assets/styles.css?v=2" />
+</head>
+<body>
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__ring"></div>
+    <div class="loader__word"><span>d</span><span>o</span><span>n</span><span>a</span><span>l</span><span>u</span><span>z</span></div>
+    <div class="loader__meta"><span>BOARDING</span><span class="loader__count">00</span></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="nav__logo" href="/" aria-label="donaluz">don<i>a</i>luz</a>
+    <div class="nav__status"><span class="pulse"></span>Coming soon</div>
+    <nav class="nav__social" aria-label="Social links">
+      <a href="https://instagram.com/donaluz_hs" target="_blank" rel="noopener" data-magnetic aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>
+      </a>
+      <a href="https://youtube.com/@donaluz_hs" target="_blank" rel="noopener" data-magnetic aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"><div class="sun__core"></div><div class="sun__rays"></div></div>
+      <canvas class="dust" aria-hidden="true"></canvas>
+
+      <svg class="flight" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path id="flightPath" d="M-20,330 C220,120 420,70 520,150 S820,330 1020,90" />
+      </svg>
+      <div class="plane" aria-hidden="true">✈</div>
+
+      <div class="stage" data-depth="0.25">
+        <picture>
+          <source media="(max-width: 699px)" srcset="/assets/img/couple-sm.webp" />
+          <img class="stage__img" src="/assets/img/couple.webp" alt="Don and Luz" width="1124" height="1600" />
+        </picture>
+      </div>
+
+      <h1 class="mega" data-depth="-0.35" aria-label="DONALUZ">
+        <b>D</b><b>O</b><b>N</b><b>A</b><b>L</b><b>U</b><b>Z</b>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__line reveal-up">Two engineers, one road, <em>a thousand stories.</em></p>
+        <div class="hero__cta reveal-up">
+          <a href="#notify" class="btn btn--sun" data-magnetic><span>Notify me</span></a>
+          <a href="#boarding" class="btn btn--ghost" data-magnetic><span>Boarding pass</span></a>
+        </div>
+      </div>
+
+      <div class="hero__coords" aria-hidden="true">
+        <span>41.0082° N</span><span>28.9784° E</span><span class="hero__clock">--:--</span>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      <div class="luz-light" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Travel</span><i>✦</i><span>Stories</span><i>✦</i><span>Code</span><i>✦</i><span>Roads</span><i>✦</i><span>Design</span><i>✦</i><span>Cities</span><i>✦</i><span>AI</span><i>✦</i><span>Coffee</span><i>✦</i>
+        <span>Travel</span><i>✦</i><span>Stories</span><i>✦</i><span>Code</span><i>✦</i><span>Roads</span><i>✦</i><span>Design</span><i>✦</i><span>Cities</span><i>✦</i><span>AI</span><i>✦</i><span>Coffee</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ BOARDING PASS + TERMINAL ============ -->
+    <section class="boarding" id="boarding">
+      <div class="pass reveal-up" data-tilt>
+        <div class="pass__main">
+          <div class="pass__head">
+            <span class="pass__brand">don<i>a</i>luz air</span>
+            <span class="pass__class">BOARDING PASS</span>
+          </div>
+          <div class="pass__route">
+            <div><small>FROM</small><b>CODE</b><span>where we build</span></div>
+            <div class="pass__path"><svg viewBox="0 0 120 24"><path d="M2 20 Q60 -8 118 20"/></svg><em>✈</em></div>
+            <div><small>TO</small><b>WORLD</b><span>where we wander</span></div>
+          </div>
+          <div class="pass__grid">
+            <div><small>PASSENGERS</small><b>DON &amp; LUZ</b></div>
+            <div><small>GATE</small><b>donaluz.com</b></div>
+            <div><small>SEAT</small><b>1A · 1B</b></div>
+            <div><small>STATUS</small><b class="blink">BOARDING SOON</b></div>
+          </div>
+        </div>
+        <div class="pass__stub">
+          <small>FLIGHT</small><b>DLZ-2026</b>
+          <div class="barcode" aria-hidden="true"></div>
+          <span>@donaluz_hs</span>
+        </div>
+      </div>
+
+      <div class="term reveal-up">
+        <div class="term__bar"><i></i><i></i><i></i><span>~/donaluz — zsh</span></div>
+        <pre class="term__body" aria-label="build log"><code></code></pre>
+      </div>
+    </section>
+
+    <!-- ============ NOTIFY ============ -->
+    <section class="notify" id="notify">
+      <h2 class="notify__title reveal-up">Our bags are half-packed.<span>Be the first to know when we land.</span></h2>
+      <form class="form reveal-up" novalidate>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required />
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="btn btn--sun" data-magnetic><span>Reserve a seat</span></button>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="notify__social reveal-up">
+        <a href="https://instagram.com/donaluz_hs" target="_blank" rel="noopener" class="chip" data-magnetic><span>Instagram</span><b>@donaluz_hs</b></a>
+        <a href="https://youtube.com/@donaluz_hs" target="_blank" rel="noopener" class="chip" data-magnetic><span>YouTube</span><b>@donaluz_hs</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 donaluz</span>
+    <span>Made with code, coffee &amp; a little bit of road</span>
+    <a href="#top">↑ Top</a>
+  </footer>
+
+  <script src="/assets/app.js?v=2" defer></script>
+</body>
+</html>
